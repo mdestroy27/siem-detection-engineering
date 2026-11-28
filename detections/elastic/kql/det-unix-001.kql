@@ -1,0 +1,40 @@
+process.command_line: (
+  *chmod 777* or
+  *chmod -R 777 /* or
+  *lwp-download* or
+  *LD_PRELOAD=* or
+  *insmod* or
+  *modprobe* or
+  *useradd -g root* or
+  *crontab -r* or
+  *killall -9* or
+  *lsmod* or
+  *rm -r /* or
+  *rm -rf /* or
+  *rm -rf /var/logs* or
+  *chattr* or
+  *vi /etc/shadow* or
+  *vim /etc/shadow* or
+  *nano /etc/shadow* or
+  *pico /etc/shadow* or
+  *vi /etc/passwd* or
+  *vim /etc/passwd* or
+  *nano /etc/passwd* or
+  *pico /etc/passwd* or
+  *vi /etc/sudoers* or
+  *vim /etc/sudoers* or
+  *nano /etc/sudoers* or
+  *pico /etc/sudoers* or
+  *vi /var/logs/* or
+  *vim /var/logs/* or
+  *nano /var/logs/* or
+  *pico /var/logs/* or
+  *.bashrc* or
+  *.bash_profile* or
+  */etc/ld.so.preload* or
+  *gcc* or
+  *nasm* or
+  *chown* or
+  *killall5 -9* or
+  *>*
+)
