@@ -1,5 +1,5 @@
-deviceEventClassId = 4769
-AND TicketEncryptionType = "0x17"
+eventid = 4769
+AND deviceCustomString5 = "0x17"
 
 Rule threshold:
 Group by requesting account + client address.
