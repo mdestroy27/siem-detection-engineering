@@ -1,0 +1,19 @@
+FROM logs-*
+| WHERE @timestamp >= NOW() - 5 minutes
+  AND event.category == "network"
+  AND event.type == "connection"
+  AND event.type == "end"
+  AND source.ip IS NOT NULL
+  AND destination.ip IS NOT NULL
+  AND destination.port IN (139, 445, 389, 636, 3268, 3269)
+  AND destination.ip IN (FROM domain_controller_inventory | KEEP ip)
+  AND source.ip NOT IN (FROM domain_controller_inventory | KEEP ip)
+| STATS connection_count = COUNT(*),
+        smb_connections = COUNT(*) WHERE destination.port IN (139, 445),
+        ldap_connections = COUNT(*) WHERE destination.port IN (389, 636, 3268, 3269),
+        controller_count = COUNT_DISTINCT(destination.ip)
+  BY source.ip
+| WHERE connection_count >= 10
+  AND smb_connections >= 1
+  AND ldap_connections >= 1
+  AND controller_count >= 3
