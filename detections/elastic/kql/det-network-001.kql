@@ -1,0 +1,6 @@
+event.category: network and
+event.type: connection and
+network.transport: "tcp" and
+source.ip: (10.0.0.0/8 or 172.16.0.0/12 or 192.168.0.0/16) and
+destination.ip: (10.0.0.0/8 or 172.16.0.0/12 or 192.168.0.0/16) and
+destination.port: (80 or 23 or 443 or 21 or 22 or 25 or 3389 or 110 or 445 or 139 or 143 or 53 or 135 or 3306 or 8080 or 1723 or 111 or 995 or 993 or 5900)
