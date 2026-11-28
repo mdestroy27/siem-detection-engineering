@@ -1,0 +1,12 @@
+event.code: "4688" and
+winlog.event_data.ParentProcessName: (*w3wp.exe or *aspnet_wp.exe) and
+winlog.event_data.NewProcessName: (
+  *cmd.exe or
+  *powershell.exe or
+  *pwsh.exe or
+  *wscript.exe or
+  *cscript.exe or
+  *mshta.exe or
+  *rundll32.exe or
+  *regsvr32.exe
+)
