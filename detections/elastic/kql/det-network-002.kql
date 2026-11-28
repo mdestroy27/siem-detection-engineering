@@ -1,0 +1,8 @@
+event.category: network and
+event.type: connection and
+event.type: end and
+observer.type: vpn and
+user.name: * and
+source.ip: * and
+destination.ip: * and
+(source.bytes >= 1073741824 or destination.bytes >= 1073741824)
