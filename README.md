@@ -1,39 +1,45 @@
 # SIEM Detection Engineering
 
-**Cross-platform security detection engineering using Elastic Security and ArcSight ESM.**
+**Vendor-neutral detection specifications with Elastic Security and ArcSight ESM implementations, mapped to MITRE ATT&CK.**
 
-## Overview
+An independent portfolio of detection use cases. Each detection starts as a SIEM-independent specification (objective, telemetry, logic, limitations, investigation steps) and is then implemented for the platforms under `detections/`, with synthetic events for testing.
 
-This repository is an independent cybersecurity engineering portfolio focused on designing, implementing, documenting, and validating security detection use cases across enterprise SIEM platforms.
+## Detection catalog
 
-The project demonstrates a structured approach to detection engineering, covering the complete lifecycle from threat identification and telemetry requirements to detection implementation, testing, tuning, and investigation guidance.
+| ID | Detection | ATT&CK |
+|---|---|---|
+| [DET-AD-001](detections/specifications/det-active-directory-001.md) | Privileged Group Membership Modification | T1098.007 |
+| [DET-AD-002](detections/specifications/det-active-directory-002.md) | Successful Authentication After Repeated Failures | T1110 |
+| [DET-AD-003](detections/specifications/det-active-directory-003.md) | Abnormal Kerberos Service Ticket Activity | T1558.003 |
+| [DET-AD-004](detections/specifications/det-active-directory-004.md) | Resource-Based Constrained Delegation Modification | T1098 |
+| [DET-NET-001](detections/specifications/det-network-001.md) | Internal Network Port Scanning | T1046 |
+| [DET-NET-002](detections/specifications/det-network-002.md) | Abnormal VPN Data Transfer | T1048.001 (tentative) |
+| [DET-NET-003](detections/specifications/det-network-003.md) | Abnormal SMB and LDAP Activity Toward Domain Controllers | T1087.002, T1135 (tentative) |
+| [DET-UNIX-001](detections/specifications/det-unix-001.md) | Suspicious Sudo Command Execution | T1548.003 |
+| [DET-WIN-001](detections/specifications/det-windows-001.md) | Suspicious Web Worker Process Execution | T1505.003 |
 
-## Objectives
+Full mapping by tactic: [mitre/coverage.md](mitre/coverage.md)
 
-- Develop reusable, platform-independent detection specifications.
-- Implement detection logic using Elastic Security and ArcSight ESM.
-- Explore KQL, ES|QL, ArcSight filters, and correlation rules.
-- Map detection capabilities to MITRE ATT&CK.
-- Evaluate false positives and detection effectiveness.
-- Build synthetic security datasets for repeatable testing.
-- Develop Python tools to automate detection validation.
+## How each detection is documented
 
-## Technology Stack
+- **Objective and scope:** the behavior being detected, and what is out of scope.
+- **Required telemetry:** data sources, event IDs and fields needed.
+- **Detection logic:** described independently of any SIEM.
+- **Implementations:** Elastic (KQL, EQL, ES|QL) and ArcSight ESM (filters and rule conditions).
+- **Synthetic events:** examples of expected alert and non-alert behavior.
+- **Investigation:** what to review and when to escalate.
+- **Limitations:** known false positives and blind spots.
 
-| Technology | Purpose |
-|---|---|
-| Elastic Security | SIEM detection implementation |
-| KQL | Elastic query-based detection |
-| ES\|QL | Elastic event analysis and correlation |
-| ArcSight ESM | SIEM filtering and correlation |
-| MITRE ATT&CK | Adversary technique mapping |
-| Python | Detection engineering automation |
-| Git / GitHub | Version control and collaboration |
-| Linux | Development environment |
+## Design principles
 
-## Repository Structure
+- **Thresholds are starting points, not baselines.** Values such as counts and time windows are initial tuning choices and must be validated against your own data.
+- **A match is a lead, not a verdict.** Traffic volume or a blacklist hit alone does not prove malicious intent; each specification says what to correlate before escalating.
+- **Allowlists are kept separate from rule logic** (`datasets/whitelists/`), so exceptions can be reviewed and changed without rewriting the rule.
+- **Validate field mappings in your SIEM before deployment.** Event classes and field names differ between vendors and parsers.
 
-```text
+## Repository structure
+
+```
 detections/
   specifications/       Vendor-neutral detection specifications
   elastic/kql/          Elastic KQL detections and exception guidance
@@ -43,75 +49,35 @@ detections/
 datasets/
   events/               Synthetic event data (JSONL)
   whitelists/           Independent allowlists used by detections
-mitre/                  MITRE ATT&CK references and coverage
+mitre/                  MITRE ATT&CK coverage
 ```
 
-Each detection's specification describes the behavior independently of a SIEM. Platform-specific rule logic is stored under the relevant platform directory; synthetic events and allowlists are kept separately under `datasets/`.
-
-## Detection Engineering Methodology
-
-Each detection will follow a consistent engineering process:
-
-1. Identify the threat scenario.
-2. Define the detection objective.
-3. Identify required telemetry and data sources.
-4. Define the platform-independent detection logic.
-5. Implement the detection in supported SIEM platforms.
-6. Map the detection to MITRE ATT&CK.
-7. Validate using synthetic security events.
-8. Analyze false positives and tune detection logic.
-9. Document investigation and response recommendations.
-
-## Platform Support
-
-| Platform | Implementation |
-|---|---|
-| Elastic Security | KQL and ES\|QL |
-| ArcSight ESM | Filters and correlation rules |
-
-Detection specifications are maintained independently of platform-specific implementations to support portability and maintainability.
-
-## Testing and Validation
+## Testing and validation
 
 Synthetic events under `datasets/events/` illustrate expected alert and non-alert behavior. Allowlist examples under `datasets/whitelists/` are reference data; SIEM rules must be configured to evaluate the applicable lists. Validate field mappings and rule behavior in the target SIEM before deployment.
 
-## Project Scope
+## Scope
 
-This is an independent educational and professional portfolio project.
-
-All detection scenarios, datasets, and examples are developed independently. No confidential employer information, proprietary security configurations, or sensitive production data are included.
+This is an independent educational and professional portfolio project. All detection scenarios, datasets and examples are developed independently from synthetic or publicly available data. No confidential employer information, proprietary security configurations or production data are included.
 
 ## Author
 
-**Marty Brou**
-Cybersecurity Professional | Detection Engineer | SIEM & Security Operations
+**Désiré Martinien (Marty) Brou** — SOC L2 Analyst and detection engineer, based in Abidjan (GMT).
 
-GitHub: [@mdestroy27](https://github.com/mdestroy27)
-
-### Professional Background
-
-- 8 years of Security Operations Center (SOC) experience.
-- 7 years of hands-on ArcSight SIEM experience.
-- Development and maintenance of 50+ security detection use cases.
-- Experience in SIEM architecture, log parsing, integrations, correlation rules and SOC automation.
-- Hands-on experience with multiple SIEM, EDR/XDR and Cloud Security platforms.
-- Currently expanding expertise in Elastic Security and cross-platform detection engineering.
-
-### Security Technologies
+- 8 years of SOC experience, including hands-on ArcSight ESM and SOAR work.
+- 50+ detection use cases developed for a multi-entity regional SOC.
+- SIEM log parsing, integrations, correlation rules and SOC automation.
+- Elastic Security certification in progress.
 
 | Domain | Technologies |
 |---|---|
-| SIEM | ArcSight ESM, Elastic Security |
+| SIEM / SOAR | ArcSight ESM, ArcSight SOAR, Elastic Security |
 | EDR / XDR | Microsoft Defender for Endpoint, HarfangLab |
-| Cloud Security | Wiz |
-| Automation & Scripting | Python, Bash |
-| Operating Systems | Linux, Windows |
-| Threat Detection | MITRE ATT&CK, Detection Engineering |
+| Automation | Python, Bash |
+| Frameworks | MITRE ATT&CK, ISO 27001 |
 
-### Areas of Interest
-
-Detection Engineering | SIEM Architecture | Security Analytics | Threat Detection | Cloud Security | SOC Automation
+[LinkedIn](https://linkedin.com/in/martydbrou) · [GitHub](https://github.com/mdestroy27)
 
 ---
 
-*This repository represents independent technical work and professional development. All examples are independently developed using synthetic or publicly available data.*
+*This repository represents independent technical work and professional development.*
